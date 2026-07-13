@@ -1,0 +1,314 @@
+:root {
+    --bg-color: #050505;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f5f5f7;
+    --text-muted: #a1a1a6;
+    --gold: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    --accent: #2a2a2a;
+    --error: #ff453a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Background Effects */
+.background-effects {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    bottom: -50px;
+    left: -100px;
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    transform: translateY(20px);
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Glass Container */
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Typography */
+h1.title, h2.title-sm {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+h1.title {
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #fff, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2.title-sm {
+    font-size: 2rem;
+    color: var(--gold);
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+/* Forms */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group textarea {
+    resize: none;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 15px var(--gold-glow);
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background: white;
+    color: black;
+}
+
+.primary-btn:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.gold-btn {
+    background: linear-gradient(135deg, #d4af37, #aa8529);
+    color: black;
+    box-shadow: 0 10px 20px var(--gold-glow);
+}
+
+.gold-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px var(--gold-glow);
+}
+
+.error-msg {
+    color: var(--error);
+    font-size: 0.85rem;
+    margin-top: 15px;
+}
+
+/* Legal Document Presentation Screen */
+.legal-document-container {
+    width: 100%;
+    max-width: 900px;
+    background: #e6e6e6; /* light stark gray to simulate paper/formal doc */
+    color: #111; /* stark black text */
+    padding: 60px;
+    border: 8px solid #111; /* heavy border */
+    font-family: 'Outfit', Arial, sans-serif;
+    text-transform: uppercase;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.legal-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.legal-header h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.document-id {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #444;
+}
+
+.legal-line {
+    width: 100%;
+    height: 4px;
+    background-color: #111;
+    margin-top: 20px;
+}
+
+.legal-body {
+    text-align: justify;
+    line-height: 1.8;
+}
+
+.legal-body p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.legal-body strong {
+    font-weight: 900;
+    color: #000;
+}
+
+.legal-partner-name {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin: 40px 0;
+    color: #000;
+    text-decoration: underline;
+}
+
+.legal-clause {
+    margin-bottom: 40px;
+    padding-left: 20px;
+    border-left: 6px solid #111;
+}
+
+.legal-promise {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(0,0,0,0.05);
+    border: 2px dashed #111;
+    text-align: center;
+}
+
+.realistic-ring-container {
+    margin-top: 40px;
+    text-align: center;
+    border-top: 4px solid #111;
+    padding-top: 40px;
+}
+
+.realistic-ring-container p {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.realistic-ring-img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 4px solid #111;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONLY ONCE - A Promise Forever</title>
+    <meta name="description" content="Dedicate a beautiful ring to your partner. Only once, forever.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <!-- Screen 1: Login -->
+    <main id="login-screen" class="screen active">
+        <div class="glass-container">
+            <h1 class="title">ONLY ONCE</h1>
+            <p class="subtitle">A bond that is unique. A dedication made only once.</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="pair-id">Unique Pair ID</label>
+                    <input type="text" id="pair-id" required>
+                </div>
+                <div class="input-group">
+                    <label for="passphrase">Passphrase</label>
+                    <input type="password" id="passphrase" required>
+                </div>
+                <button type="submit" class="btn primary-btn">Unlock</button>
+            </form>
+            <div id="login-error" class="error-msg hidden">Incorrect ID or Passphrase</div>
+        </div>
+    </main>
+
+    <!-- Screen 2: Presentation -->
+    <main id="presentation-screen" class="screen hidden">
+        <div class="legal-document-container">
+            <div class="legal-header">
+                <h1>OFFICIAL DECLARATION OF EXCLUSIVE ALLOCATION</h1>
+                <p class="document-id">DOCUMENT ID: GDFCSVSF19-AV-AQ</p>
+                <div class="legal-line"></div>
+            </div>
+            
+            <div class="legal-body">
+                <p><strong>THIS DOCUMENT SERVES AS A BINDING AND IRREVOCABLE DECLARATION.</strong></p>
+                
+                <p><strong>BE IT KNOWN TO ALL CONCERNED PARTIES</strong>, THAT ON THIS DAY, THE INDIVIDUAL IDENTIFIED AS <strong>ADITYA VERMA</strong> HAS FORMALLY, LEGALLY, AND PERMANENTLY EXERCISED THEIR SINGULAR, LIFETIME ALLOCATION RIGHT TO BOOK THE EXCLUSIVE RING.</p>
+                
+                <p><strong>WHEREAS</strong>, THIS RIGHT IS STRICTLY CONSTRAINED TO BE EXERCISED <strong>ONLY ONCE</strong> IN THE AFOREMENTIONED INDIVIDUAL'S LIFETIME, WITH NO POSSIBILITY OF RETRACTION, TRANSFER, OR DUPLICATION.</p>
+                
+                <p><strong>THEREFORE</strong>, IT IS OFFICIALLY RECORDED AND MANDATED THAT THIS EXCLUSIVE BOOKING IS PERPETUALLY DEDICATED TO:</p>
+                
+                <h2 class="legal-partner-name" id="display-name">PARTNER</h2>
+                
+                <div class="legal-clause">
+                    <p><strong>SECTION 1: PERSONAL DECLARATION AND PROMISE</strong></p>
+                    <p>PURSUANT TO THE EXECUTION OF THIS BINDING ALLOCATION, THE FOLLOWING FORMAL DECLARATION HAS BEEN SUBMITTED BY <strong>ADITYA VERMA</strong> TO BE HELD IN PERMANENT RECORD:</p>
+                    <blockquote id="display-promise" class="legal-promise">MESSAGE</blockquote>
+                </div>
+
+                <div class="legal-clause">
+                    <p><strong>SECTION 2: FINALITY AND ENFORCEMENT</strong></p>
+                    <p><strong>THIS ALLOCATION IS FINAL.</strong> THE SYSTEM HAS RECORDED THIS TRANSACTION AND SEALED THE LEDGER. NO FURTHER BOOKINGS UNDER THE NAME ADITYA VERMA SHALL BE AUTHORIZED OR RECOGNIZED UNDER ANY JURISDICTION OR CIRCUMSTANCE.</p>
+                </div>
+            </div>
+            
+            <div class="realistic-ring-container">
+                <p><strong>OFFICIAL RING ALLOCATION REFERENCE:</strong></p>
+                <img src="ring.png" alt="Realistic Ring Reference" class="realistic-ring-img">
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
